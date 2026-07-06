@@ -1,0 +1,6 @@
+{
+  "name": "P18 AI Personal Chef Assistant",
+  "description": "A smart personal chef that generates personalized recipes, photos, and shopping lists based on the ingredients in your fridge and pantry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

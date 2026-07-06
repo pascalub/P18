@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile containing plan, search usage, and creation details",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "plan": { "type": "string", "enum": ["free", "pro"] },
+        "searches_today": { "type": "integer" },
+        "last_search_date": { "type": "string" },
+        "published_count": { "type": "integer" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["email", "displayName", "plan", "searches_today", "last_search_date", "published_count", "createdAt"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "Recipe with steps, ingredients, creator, and generation details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "ingredients": { "type": "array" },
+        "steps": { "type": "array" },
+        "image_url": { "type": "string" },
+        "is_ai_generated": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "title", "description", "ingredients", "steps", "image_url", "is_ai_generated", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A user comment on a recipe",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "text", "createdAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "A favorited recipe bookmark for a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "recipeId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "recipeId", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "A moderation report filed for a recipe",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "recipeId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "recipeId", "reason", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and usage statistics"
+    },
+    "recipes/{recipeId}": {
+      "schema": "Recipe",
+      "description": "Community and AI generated recipes"
+    },
+    "recipes/{recipeId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments on community recipes"
+    },
+    "favorites/{favId}": {
+      "schema": "Favorite",
+      "description": "Users favorited recipes"
+    },
+    "reports/{reportId}": {
+      "schema": "Report",
+      "description": "Recipe moderation reports"
+    }
+  }
+}
